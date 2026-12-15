@@ -1,0 +1,85 @@
+{
+  "name": "secretsguard-scan",
+  "displayName": "SecretsGuard — Offline Secret & Entropy Scanner",
+  "description": "Scan credentials offline in VS Code and staged Git files, with redacted reporting.",
+  "version": "1.0.0",
+  "publisher": "loaitayem",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18"
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "secrets",
+    "credentials",
+    "entropy",
+    "pre-commit",
+    "appsec"
+  ],
+  "galleryBanner": {
+    "color": "#102133",
+    "theme": "dark"
+  },
+  "main": "./src/extension.js",
+  "bin": {
+    "secretsguard": "./src/pre-commit.js"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "secretsguard.scanActive",
+        "title": "SecretsGuard: Scan Active File"
+      },
+      {
+        "command": "secretsguard.previewFixDiff",
+        "title": "SecretsGuard Pro: Preview Redacted Fix Diff"
+      },
+      {
+        "command": "secretsguard.exportReport",
+        "title": "SecretsGuard Pro: Export Redacted Report"
+      },
+      {
+        "command": "secretsguard.enterLicense",
+        "title": "SecretsGuard Pro: Enter License"
+      },
+      {
+        "command": "secretsguard.clearLicense",
+        "title": "SecretsGuard Pro: Clear Saved License"
+      },
+      {
+        "command": "secretsguard.getPro",
+        "title": "SecretsGuard Pro: Open $19 Checkout"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "pack": "node scripts/pack-vsix.mjs",
+    "hygiene": "node scripts/hygiene.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loaitayem/secretsguard-scan.git"
+  },
+  "homepage": "https://loaitayem.github.io/secretsguard-scan/",
+  "bugs": {
+    "url": "https://github.com/loaitayem/secretsguard-scan/issues"
+  }
+}
