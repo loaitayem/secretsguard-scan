@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scan credentials and high-entropy values in your browser with SecretsGuard. Preview and export redacted findings.">
+  <title>SecretsGuard · Local Secret Scanner</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true"></span> SecretsGuard</div>
+    <a href="https://github.com/loaitayem/secretsguard-scan" rel="noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Secret &amp; entropy scanner</p>
+        <h1 id="title">Scan for exposed secrets.</h1>
+        <p class="lede">Inspect a synthetic sample or a local file. Findings and reports use rule IDs and locations, with credential values redacted.</p>
+      </div>
+      <div class="privacy">
+        <p><span class="light" aria-hidden="true"></span> Scans run on this device</p>
+        <button id="verify-egress" type="button" class="link-button">Verify Zero Network Egress</button>
+        <output id="egress-status" role="status"></output>
+      </div>
+    </section>
+
+    <div class="workbench">
+      <section class="panel editor" aria-labelledby="editor-heading">
+        <div class="panel-heading">
+          <h2 id="editor-heading">Input</h2>
+          <button type="button" id="open-file">Open local file</button>
+          <input id="local-file" type="file" hidden aria-label="Open one local file">
+        </div>
+        <div class="sample-controls">
+          <label for="preset">Synthetic preset</label>
+          <select id="preset"></select>
+          <div id="preset-file-row" hidden>
+            <label for="preset-file">Sample file</label>
+            <select id="preset-file"></select>
+          </div>
+        </div>
+        <div class="editor-caption">
+          <label for="source">Source text</label>
+          <span id="file-status" role="status"></span>
+        </div>
+        <textarea id="source" rows="10" wrap="off" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="file-help"></textarea>
+        <p class="helper" id="file-help">Paste text or drop one UTF-8 file up to 1 MiB.</p>
+      </section>
+      <div class="readouts">
+        <section class="panel posture" aria-labelledby="posture-heading">
+          <div class="panel-heading"><h2 id="posture-heading">Posture score</h2><span class="grade" id="grade" aria-label="Grade">—</span></div>
+          <div class="score-line"><strong id="score">—</strong><span> / 100</span></div>
+          <meter id="meter" min="0" max="100" value="0" aria-label="Posture score out of 100" hidden></meter>
+          <p id="scan-status" class="helper" role="status">Preparing scanner…</p>
+        </section>
+        <section class="panel preview" aria-labelledby="preview-heading">
+          <div class="panel-heading"><h2 id="preview-heading">Redacted diff</h2></div>
+          <p class="helper">Suggested environment references by location.</p>
+          <pre id="diff" tabindex="0" aria-label="Redacted diff preview"></pre>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel findings" aria-labelledby="findings-heading">
+      <div class="panel-heading">
+        <h2 id="findings-heading">Findings <span id="count">0</span></h2>
+        <div class="exports" role="group" aria-label="Download all redacted findings">
+          <button type="button" id="sarif" disabled>↓ SARIF</button>
+          <button type="button" id="csv" disabled>↓ CSV</button>
+          <button type="button" id="markdown" disabled>↓ Markdown</button>
+        </div>
+      </div>
+      <div class="filters">
+        <label>Severity
+          <select id="severity"><option value="">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="info">Info</option></select>
+        </label>
+        <label>Rule <select id="rule"><option value="">All rules</option></select></label>
+        <label>Search findings <input id="search" type="search" placeholder="Search redacted messages" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="table-scroll" role="region" aria-label="Findings table" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Location</th><th scope="col">Finding</th></tr></thead>
+          <tbody id="findings"></tbody>
+        </table>
+      </div>
+      <p id="filter-status" class="helper" role="status"></p>
+    </section>
+
+    <footer>
+      <p><strong>Free</strong> · Browser playground, local scanning, and redacted reports.</p>
+      <p><strong>Pro · $19</strong> · VS Code remediation and report exports. Pro checkout is opening soon.</p>
+      <p>Built with AI assistance.</p>
+    </footer>
+  </main>
+</body>
+</html>
