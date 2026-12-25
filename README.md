@@ -36,7 +36,7 @@ Configured Pro builds validate only the license key and product identifiers with
 
 Scans are heuristic. Findings flag candidates for review. Rotate exposed credentials through the provider and remove them from repository history where appropriate.
 
-MIT licensed. Built with AI-assisted development by Fabroq.
+Free to use, not to resell: see `LICENSE`. Built with AI-assisted development by Fabroq.
 
 ## Also from the same maker
 

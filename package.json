@@ -4,7 +4,7 @@
   "description": "Scan credentials offline in VS Code and staged Git files, with redacted reporting.",
   "version": "1.0.0",
   "publisher": "loaitayem",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "vscode": "^1.85.0",
     "node": ">=18"
