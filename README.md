@@ -26,3 +26,7 @@ When the adjacent extension core changes, run node scripts/bundle-engine.mjs
 to regenerate the browser engine. CHROME_PATH can override the Mac Chrome path
 for local verification. The integration suite serves both URL mounts over
 loopback and routes browser traffic through a rejecting loopback proxy.
+
+## License
+
+Free to use, not to resell. See [LICENSE](LICENSE).

@@ -1,4 +1,4 @@
-// Generated from the MIT-licensed SecretsGuard core by scripts/bundle-engine.mjs.
+// Generated from the SecretsGuard core by scripts/bundle-engine.mjs.
 
 import { sha256Hex } from './sha256.js';
 
