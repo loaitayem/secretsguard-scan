@@ -44,4 +44,4 @@ Free to use, not to resell: see `LICENSE`. Built with AI-assisted development by
 
 GuardSuite runs six other offline audits (env files, OpenAPI, GitHub Actions, Dockerfiles, SQL migrations, Kubernetes) over a whole repository with CI gates and report files. Free in-browser playground: https://loaitayem.github.io/guardsuite-cli/ .
 
-© 2026 FABROQ LLC. Terms of use: see [LICENSE](LICENSE).
+© 2026 FABROQ LLC. Terms of use: see [LICENSE](../LICENSE).
