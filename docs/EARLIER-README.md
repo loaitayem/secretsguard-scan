@@ -34,7 +34,7 @@ SEC-000 always stays visible. Filename and ignore-pattern checks are conservativ
 
 Pro adds a redacted fix preview plus SARIF 2.1.0, RFC 4180 CSV and escaped Markdown exports. The unified diff applies to a synthetic redacted document. It suggests an environment lookup for each finding and cannot be applied directly to the source. Simple quoted JavaScript and TypeScript declarations receive a Node.js environment lookup. For other contexts, wire the suggested variable into your runtime's configuration.
 
-Configured Pro builds validate only the license key and product identifiers with Polar when requested. Scan input stays local. VS Code Secret Storage holds a validated key, and offline or unconfirmed grants leave the Pro commands locked. This package uses placeholder Polar identifiers, so checkout and activation are disabled pending product configuration.
+Configured Pro builds validate only the license key and product identifiers with Polar when requested. Scan input stays local. VS Code Secret Storage holds a validated key, and offline or unconfirmed grants leave the Pro commands locked. This package uses placeholder Polar identifiers, so checkout and activation are disabled.
 
 Scans are heuristic. Findings flag candidates for review. Rotate exposed credentials through the provider and remove them from repository history where appropriate.
 
